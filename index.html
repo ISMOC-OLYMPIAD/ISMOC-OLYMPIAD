@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Science & Mathematics Olympiad Contest (ISMOC) | Empowering Students, Sharpening Minds</title>
+    <meta name="description" content="ISMOC is a premier Olympiad organization with 5 years of excellence, empowering students globally in Science and Mathematics.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1e3a8a", // Deep academic blue
+                        secondary: "#0ea5e9", // Bright accent blue
+                        accent: "#f59e0b", // Gold for achievements
+                        dark: "#1e293b",
+                        light: "#f8fafc"
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'serif': ['Merriweather', 'Georgia', 'serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0ea5e9 100%);
+        }
+        .stat-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .result-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-white min-h-screen flex flex-col">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center">
+                        <i class="fas fa-atom text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-primary">ISMOC</h1>
+                        <p class="text-sm text-gray-600">International Science & Mathematics Olympiad Contest</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link font-medium text-gray-700 hover:text-primary transition-colors duration-200">Home</a>
+                    <a href="#about" class="nav-link font-medium text-gray-700 hover:text-primary transition-colors duration-200">About</a>
+                    <a href="#results" class="nav-link font-medium text-gray-700 hover:text-primary transition-colors duration-200">Results</a>
+                    <a href="#Paper" class="nav-link font-medium text-gray-700 hover:text-primary transition-colors duration-200">Sample Papers</a>                </nav>
+
+                <!-- Registration Status Badge -->
+                <div class="bg-red-100 text-red-800 px-4 py-2 rounded-full font-semibold text-sm flex items-center">
+                    <i class="fas fa-lock mr-2"></i>
+                    Registrations Closed
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuButton" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="md:hidden hidden py-4 border-t">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="nav-link font-medium text-gray-700 hover:text-primary py-2">Home</a>
+                    <a href="#about" class="nav-link font-medium text-gray-700 hover:text-primary py-2">About</a>
+                    <a href="#results" class="nav-link font-medium text-gray-700 hover:text-primary py-2">Results</a>
+<a href="#Paper" class="nav-link font-medium text-gray-700 hover:text-primary py-2">Sample Papers</a>
+                  
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section id="home" class="gradient-bg text-white py-16 md:py-24">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center animate-fade-in">
+                    <div class="inline-flex items-center bg-white/10 backdrop-blur-sm px-6 py-2 rounded-full mb-6">
+                        <i class="fas fa-award mr-2"></i>
+                        <span class="font-semibold">5 Years of Excellence</span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6 font-serif">Empowering Students, <span class="text-accent">Sharpening Minds</span></h1>
+                    <p class="text-xl md:text-2xl mb-10 text-blue-100 max-w-3xl mx-auto">
+                        The International Science & Mathematics Olympiad Contest (ISMOC) fosters academic excellence and critical thinking among young minds worldwide.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#results" class="bg-white text-primary font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class="fas fa-chart-line mr-2"></i> Check Results
+                        </a>
+ 
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-12 bg-light">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="stat-card bg-white p-8 rounded-xl shadow-md text-center">
+                        <div class="text-4xl font-bold text-primary mb-2">5</div>
+                        <div class="text-lg font-semibold text-gray-700">Years of Trust</div>
+                        <p class="text-gray-600 mt-2">Delivering excellence since 2021</p>
+                    </div>
+                    <div class="stat-card bg-white p-8 rounded-xl shadow-md text-center">
+                        <div class="text-4xl font-bold text-primary mb-2">50K+</div>
+                        <div class="text-lg font-semibold text-gray-700">Students Empowered</div>
+                        <p class="text-gray-600 mt-2">Across India and other Countries</p>
+                    </div>
+
+                        
+
+             
+
+                    <div class="stat-card bg-white p-8 rounded-xl shadow-md text-center">
+                        <div class="text-4xl font-bold text-primary mb-2">2</div>
+                        <div class="text-lg font-semibold text-gray-700">Core Subjects</div>
+                        <p class="text-gray-600 mt-2">Science & Mathematics</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">About ISMOC</h2>
+                    <div class="w-24 h-1 bg-secondary mx-auto mb-6"></div>
+                    <p class="text-gray-600 max-w-3xl mx-auto text-lg">
+                        The International Science & Mathematics Olympiad Contest (ISMOC) is a globally recognized platform dedicated to identifying and nurturing young talent in scientific and mathematical disciplines.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="animate-slide-up">
+                        <img src="t.png" class="rounded-2xl shadow-xl w-full" loading="lazy">
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-dark mb-6">Our Mission & Vision</h3>
+                        <p class="text-gray-700 mb-6">
+                            For over 5 years, ISMOC has been at the forefront of academic competitions, providing a challenging and fair platform for students to showcase their problem-solving abilities and conceptual understanding.
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
+                                <span>Foster a love for Science and Mathematics among school students.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
+                                <span>Identify and reward academic excellence on national and international stages.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
+                                <span>Provide detailed performance analytics to help students improve.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
+                                <span>Build a global community of young, inquisitive minds.</span>
+                            </li>
+                        </ul>
+                        <div class="mt-8 p-6 bg-primary/5 border-l-4 border-secondary rounded-r">
+                            <p class="text-gray-700 italic">
+                                "ISMOC has been a transformative experience for my child, pushing them to think beyond textbooks and apply knowledge creatively."
+                            </p>
+                            <p class="font-semibold text-gray-800 mt-2">— Parents</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Portal Section -->
+        <section id="results" class="py-16 bg-light">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">Result Portal</h2>
+                    <div class="w-24 h-1 bg-secondary mx-auto mb-6"></div>
+                    <p class="text-gray-600 max-w-2xl mx-auto">
+                        Enter your roll number to view your detailed performance report. For example, <span class="font-mono font-bold bg-gray-200 px-2 py-1 rounded">ISMOC13211211</span>.
+                    </p>
+                </div>
+
+                <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+                    <div class="mb-8">
+                        <label for="rollNumber" class="block text-lg font-semibold text-gray-700 mb-3">Enter Your Roll Number</label>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <input type="text" id="rollNumber" placeholder="e.g., ISMOC13211211" class="flex-grow px-6 py-4 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/30 outline-none transition-all">
+                            <button id="checkResult" class="bg-primary text-white font-bold px-8 py-4 rounded-lg hover:bg-blue-900 transition-colors duration-300 whitespace-nowrap">
+                                <i class="fas fa-search mr-2"></i> Check Result
+                            </button>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-3">Enter the roll number provided in your registration confirmation email.</p>
+                    </div>
+
+                    <!-- Result Display Area -->
+                    <div id="resultDisplay" class="hidden animate-slide-up">
+                        <div class="bg-gradient-to-r from-primary to-secondary text-white p-6 rounded-xl mb-8">
+                            <div class="flex flex-col md:flex-row justify-between items-center">
+                                <div>
+                                    <h3 class="text-2xl font-bold">Congratulations!</h3>
+                                    <p class="text-blue-100">Your results are available.</p>
+                                </div>
+                                <div class="mt-4 md:mt-0">
+                                    <span class="inline-block bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full font-semibold">
+                                        <i class="fas fa-medal mr-2"></i> Outstanding Performance
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Student Details -->
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Student Details</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="bg-gray-50 p-5 rounded-lg">
+                                    <div class="text-sm text-gray-500">Full Name</div>
+                                    <div class="text-lg font-semibold text-gray-800">Saharsh Kumar Singh</div>
+                                </div>
+                                <div class="bg-gray-50 p-5 rounded-lg">
+                                    <div class="text-sm text-gray-500">Roll Number</div>
+                                    <div class="text-lg font-semibold text-gray-800 font-mono">ISMOC71123512</div>
+                                </div>
+                                <div class="bg-gray-50 p-5 rounded-lg">
+                                    <div class="text-sm text-gray-500">Class</div>
+                                    <div class="text-lg font-semibold text-gray-800">Class 7</div>
+                                </div>
+                                <div class="bg-gray-50 p-5 rounded-lg">
+                                    <div class="text-sm text-gray-500">School</div>
+                                    <div class="text-lg font-semibold text-gray-800">Dr. DY Patil International School</div>
+                                </div>
+                                <div class="bg-gray-50 p-5 rounded-lg">
+                                    <div class="text-sm text-gray-500">Registration Type</div>
+                                    <div class="text-lg font-semibold text-gray-800">Individual</div>
+                                </div>
+                                <div class="bg-gray-50 p-5 rounded-lg">
+                                    <div class="text-sm text-gray-500">Subject</div>
+                                    <div class="text-lg font-semibold text-gray-800">Science</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rank Details -->
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Rank Details</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 border border-yellow-200 p-6 rounded-xl text-center">
+                                    <div class="text-5xl font-bold text-yellow-600 mb-2">2</div>
+                                    <div class="text-lg font-semibold text-gray-800">International Rank</div>
+                                    <p class="text-gray-600 mt-2">Top among all global participants</p>
+                                    <div class="mt-4">
+                                        <i class="fas fa-globe-americas text-3xl text-yellow-600"></i>
+                                    </div>
+                                </div>
+                                <div class="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 p-6 rounded-xl text-center">
+                                    <div class="text-5xl font-bold text-blue-600 mb-2">1</div>
+                                    <div class="text-lg font-semibold text-gray-800">National Rank</div>
+                                    <p class="text-gray-600 mt-2">Top in your country</p>
+                                    <div class="mt-4">
+                                        <i class="fas fa-flag text-3xl text-blue-600"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Performance Summary -->
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Performance Summary</h4>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full result-table">
+                                    <thead class="bg-gray-100">
+                                        <tr>
+                                            <th class="py-3 px-4 text-left font-semibold text-gray-700">Section</th>
+                                            <th class="py-3 px-4 text-left font-semibold text-gray-700">Marks Obtained</th>
+                                            <th class="py-3 px-4 text-left font-semibold text-gray-700">Maximum Marks</th>
+                                            <th class="py-3 px-4 text-left font-semibold text-gray-700">Percentage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="py-3 px-4 border-b">Physics</td>
+                                            <td class="py-3 px-4 border-b font-semibold">48</td>
+                                            <td class="py-3 px-4 border-b">50</td>
+                                            <td class="py-3 px-4 border-b font-semibold text-green-600">96%</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3 px-4 border-b">Chemistry</td>
+                                            <td class="py-3 px-4 border-b font-semibold">47</td>
+                                            <td class="py-3 px-4 border-b">50</td>
+                                            <td class="py-3 px-4 border-b font-semibold text-green-600">94%</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3 px-4 border-b">Biology</td>
+                                            <td class="py-3 px-4 border-b font-semibold">49</td>
+                                            <td class="py-3 px-4 border-b">50</td>
+                                            <td class="py-3 px-4 border-b font-semibold text-green-600">98%</td>
+                                        </tr>
+                                        <tr class="bg-gray-50">
+                                            <td class="py-3 px-4 font-bold">Total</td>
+                                            <td class="py-3 px-4 font-bold">144</td>
+                                            <td class="py-3 px-4 font-bold">150</td>
+                                            <td class="py-3 px-4 font-bold text-primary">96%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Download/Print Options -->
+                        <div class="mt-8 pt-6 border-t flex flex-col sm:flex-row gap-4 justify-end">
+                                                        <button onclick="window.print()"class="px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-blue-900 transition-colors">
+                                <i class="fas fa-print mr-2"></i> Print Result
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Error Message Area -->
+                    <div id="errorDisplay" class="hidden mt-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-exclamation-circle text-red-500 text-xl mr-3"></i>
+                            <div>
+                                <h4 class="font-bold text-red-700">Roll Number Not Found</h4>
+                                <p class="text-red-600">Please check the roll number and try again. For demonstration, use <span class="font-mono font-bold">ISMOC221411</span>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sample Paper -->
+        <section id="Paper" class="py-16 bg-light">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">Sample Papers</h2>
+                    <div class="w-24 h-1 bg-secondary mx-auto mb-6"></div>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="https://drive.google.com/drive/folders/10q1UQ1ufYaboiOZHN8jFiM-9iyHphG-j?usp=sharing" class="bg-white text-primary font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1 shadow-lg">
+                            <i class=""></i>Download Sample Papers
+                        </a>
+ 
+                    </div>
+
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Achievement 1 -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+                        <div class="p-6">
+                            <div class="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center mb-6">
+                                <i class="fas fa-trophy text-3xl text-yellow-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Global Recognition</h3>
+                            <p class="text-gray-600 mb-6">
+                                ISMOC winners have been recognized by prestigious institutions worldwide, with many receiving scholarships and research opportunities.
+                            </p>
+                            <div class="flex items-center text-gray-500">
+                                <i class="fas fa-user-graduate mr-2"></i>
+                                <span>150+ Scholarship Recipients</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievement 2 -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+                        <div class="p-6">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6">
+                                <i class="fas fa-globe-americas text-3xl text-blue-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">International Participation</h3>
+                            <p class="text-gray-600 mb-6">
+                                Students from over 9 countries participate annually, creating a diverse and competitive academic environment.
+                            </p>
+                            <div class="flex items-center text-gray-500">
+                                <i class="fas fa-flag mr-2"></i>
+                                <span>9+ Countries</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievement 3 -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+                        <div class="p-6">
+                            <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-6">
+                                <i class="fas fa-chart-line text-3xl text-green-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Consistent Excellence</h3>
+                            <p class="text-gray-600 mb-6">
+                                95% of participants show improved academic performance and problem-solving skills after preparing for ISMOC.
+                            </p>
+                            <div class="flex items-center text-gray-500">
+                                <i class="fas fa-star mr-2"></i>
+                                <span>95% Improvement Rate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+                        <div class="mt-12">
+                            <h4 class="text-xl font-bold text-gray-800 mb-6">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="https://x.com/IsmocOlympiad" class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center hover:bg-blue-900 transition-colors">
+                                    <i class="fab fa-twitter text-xl"></i>
+                                </a>
+                                <a href="https://www.facebook.com/profile.php?id=61584395502482" class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center hover:bg-blue-900 transition-colors">
+                                    <i class="fab fa-facebook-f text-xl"></i>
+                                </a>
+                                                                <a href="https://www.instagram.com/ismoc_olympiad/" class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center hover:bg-blue-900 transition-colors">
+                                    <i class="fab fa-instagram text-xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Send us a Message</h3>
+                        <form id="contactForm" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                                    <input type="text" id="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/30 outline-none transition-all">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                    <input type="email" id="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/30 outline-none transition-all">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subject *</label>
+                                <input type="text" id="subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/30 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message *</label>
+                                <textarea id="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/30 outline-none transition-all"></textarea>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="newsletter" class="w-4 h-4 text-primary rounded focus:ring-primary">
+                                <label for="newsletter" class="ml-2 text-sm text-gray-600">Subscribe to our newsletter for updates on future registrations</label>
+                            </div>
+                            <button type="submit" class="w-full bg-primary text-white font-bold py-4 rounded-lg hover:bg-blue-900 transition-colors duration-300">
+                                <i class="fas fa-paper-plane mr-2"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Notice -->
+        <section class="py-12 bg-gradient-to-r from-red-50 to-orange-50 border-t border-b border-red-100">
+            <div class="container mx-auto px-4 text-center">
+                <div class="max-w-3xl mx-auto">
+                    <div class="inline-flex items-center bg-red-100 text-red-800 px-6 py-3 rounded-full font-bold text-lg mb-6">
+                        <i class="fas fa-exclamation-triangle mr-3"></i>
+                        Registrations for ISMOC 2025-26 are now closed
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Stay Updated for Next Cycle</h3>
+                    <p class="text-gray-600 mb-8">
+                        The registration period for the current academic year has ended. Follow us on social media or subscribe to our newsletter to get notified when registrations for ISMOC 2026-27 open.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button id="subscribeBtn" class="bg-primary text-white font-bold px-8 py-3 rounded-lg hover:bg-blue-900 transition-colors">
+                            <i class="fas fa-bell mr-2"></i> Notify Me for 2026-27
+                        </button>
+                        <a href="#contact" class="bg-white text-primary border-2 border-primary font-bold px-8 py-3 rounded-lg hover:bg-primary/5 transition-colors">
+                            <i class="fas fa-question-circle mr-2"></i> Contact for Queries (Contact: ismoccontest@gmail.com)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-12 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Logo and Description -->
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center mr-3">
+                            <i class="fas fa-atom text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">ISMOC</h3>
+                            <p class="text-sm text-gray-400">Est. 2021</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Empowering young minds through academic excellence in Science and Mathematics for over 5 years.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://x.com/IsmocOlympiad" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61584395502482" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                                                <a href="https://www.instagram.com/ismoc_olympiad/" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors nav-link">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors nav-link">About ISMOC</a></li>
+                        <li><a href="#results" class="text-gray-400 hover:text-white transition-colors nav-link">Result Portal</a></li>
+                        <li><a href="#Paper" class="text-gray-400 hover:text-white transition-colors nav-link">Sample Papers</a></li>
+
+                </div>
+
+
+
+                                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 mt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                        &copy; 2024 International Science & Mathematics Olympiad Contest (ISMOC). All rights reserved.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Terms of Service</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Privacy Policy</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-8 max-w-md mx-4 animate-slide-up">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-check text-3xl text-green-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Thank You!</h3>
+                <p class="text-gray-600 mb-8" id="modalMessage">Your message has been sent successfully. We'll get back to you soon.</p>
+                <button id="closeModal" class="bg-primary text-white font-bold px-8 py-3 rounded-lg hover:bg-blue-900 transition-colors w-full">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Define sample result data
+        const sampleResultData = {
+            "ISMOC71123512": {
+                "name": "Saharsh Kumar Singh",
+                "rollNumber": "ISMOC71123512",
+                "class": "Class 7",
+                "school": "Dr. DY Patil International School",
+                "registrationType": "Individual",
+                "subject": "Science",
+                "internationalRank": 2,
+                "nationalRank": 1,
+                "scores": {
+                    "Physics": { "obtained": 48, "total": 50 },
+                    "Chemistry": { "obtained": 47, "total": 50 },
+                    "Biology": { "obtained": 49, "total": 50 }
+                }
+            }
+        };
+
+        // DOM Elements
+        const mobileMenuButton = document.getElementById("mobileMenuButton");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const checkResultButton = document.getElementById("checkResult");
+        const rollNumberInput = document.getElementById("rollNumber");
+        const resultDisplay = document.getElementById("resultDisplay");
+        const errorDisplay = document.getElementById("errorDisplay");
+        const contactForm = document.getElementById("contactForm");
+        const subscribeBtn = document.getElementById("subscribeBtn");
+        const successModal = document.getElementById("successModal");
+        const closeModal = document.getElementById("closeModal");
+        const modalMessage = document.getElementById("modalMessage");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        // Mobile Menu Toggle
+        mobileMenuButton.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+            const icon = mobileMenuButton.querySelector("i");
+            if (mobileMenu.classList.contains("hidden")) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+            } else {
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-times");
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        navLinks.forEach(link => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute("href");
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains("hidden")) {
+                        mobileMenu.classList.add("hidden");
+                        mobileMenuButton.querySelector("i").classList.remove("fa-times");
+                        mobileMenuButton.querySelector("i").classList.add("fa-bars");
+                    }
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: "smooth"
+                    });
+                }
+            });
+        });
+
+        // Check Result Functionality
+        checkResultButton.addEventListener("click", () => {
+            const rollNumber = rollNumberInput.value.trim().toUpperCase();
+            
+            // Hide previous displays
+            resultDisplay.classList.add("hidden");
+            errorDisplay.classList.add("hidden");
+            
+            if (rollNumber === "ISMOC71123512") {
+                // Show result for sample data
+                resultDisplay.classList.remove("hidden");
+                resultDisplay.scrollIntoView({ behavior: "smooth", block: "center" });
+            } else if (rollNumber === "") {
+                // Show error for empty input
+                errorDisplay.querySelector("h4").textContent = "Please enter a roll number";
+                errorDisplay.querySelector("p").textContent = "The roll number field cannot be empty.";
+                errorDisplay.classList.remove("hidden");
+            } else {
+                // Show error for invalid roll number
+                errorDisplay.querySelector("h4").textContent = "Roll Number Not Found";
+                errorDisplay.querySelector("p").innerHTML = `The roll number <span class="font-mono font-bold">${rollNumber}</span> was not found in our records. Please check and try again. For demonstration, use <span class="font-mono font-bold">ISMOC13211211</span>.`;
+                errorDisplay.classList.remove("hidden");
+            }
+        });
+
+        // Allow Enter key to trigger result check
+        rollNumberInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+                checkResultButton.click();
+            }
+        });
+
+        // Contact Form Submission
+        contactForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const subject = document.getElementById("subject").value;
+            const message = document.getElementById("message").value;
+            const newsletter = document.getElementById("newsletter").checked;
+            
+            // In a real application, you would send this data to a server
+            // For demo purposes, we'll just show a success message
+            
+            // Prepare success message
+            let messageText = "Your message has been sent successfully. We'll get back to you within 24-48 hours.";
+            if (newsletter) {
+                messageText += " You have also been subscribed to our newsletter.";
+            }
+            
+            modalMessage.textContent = messageText;
+            successModal.classList.remove("hidden");
+            
+            // Reset form
+            contactForm.reset();
+        });
+
+        // Subscribe Button
+        subscribeBtn.addEventListener("click", () => {
+            modalMessage.textContent = "You have been added to the notification list for ISMOC 2024-25 registrations. We'll email you as soon as registrations open.";
+            successModal.classList.remove("hidden");
+        });
+
+        // Close Modal
+        closeModal.addEventListener("click", () => {
+            successModal.classList.add("hidden");
+        });
+
+        // Close modal when clicking outside
+        successModal.addEventListener("click", (e) => {
+            if (e.target === successModal) {
+                successModal.classList.add("hidden");
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !successModal.classList.contains("hidden")) {
+                successModal.classList.add("hidden");
+            }
+        });
+
+        // Pre-fill demo roll number on focus for user convenience
+        rollNumberInput.addEventListener("focus", () => {
+            if (!rollNumberInput.value) {
+                rollNumberInput.placeholder = "ISMOC221411";
+            }
+        });
+
+        rollNumberInput.addEventListener("blur", () => {
+            rollNumberInput.placeholder = "e.g., ISMOC13211211";
+        });
+
+        // Initialize with sample roll number in placeholder for guidance
+        window.addEventListener("DOMContentLoaded", () => {
+            // Add a subtle animation to the hero section
+            const heroTitle = document.querySelector("#home h1");
+            if (heroTitle) {
+                heroTitle.style.opacity = "0";
+                heroTitle.style.transform = "translateY(20px)";
+                
+                setTimeout(() => {
+                    heroTitle.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+                    heroTitle.style.opacity = "1";
+                    heroTitle.style.transform = "translateY(0)";
+                }, 300);
+            }
+        });
+    </script>
+</body>
+</html>
